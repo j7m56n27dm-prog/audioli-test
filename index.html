@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-lang-key="title">Qur'oniy Zukkolik | Professional Hifz Tizimi</title>
+    
+    <!-- FONTS: 'Outfit' (Zamonaviy) va 'Amiri' (Qur'oniy Arabcha) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* * -----------------------------------------------------------
+         * 1. DIZAYN TIZIMI (DESIGN SYSTEM) - ISLAMIC MINIMAL 
+         * -----------------------------------------------------------
+         */
+        :root {
+            /* Ranglar Palitrasi */
+            --color-primary: #047857;       /* Zumrad Yashil 700 */
+            --color-primary-dark: #064e3b;  /* To'q Zumrad */
+            --color-gold: #fbbf24;          /* Oltin Sariq 400 */
+            --color-bg: #f8fafc;            /* Ochiq Fon */
+            --color-surface: #ffffff;       /* Kartalar foni */
+            --color-text: #1e293b;          /* Asosiy Matn */
+            --color-text-muted: #64748b;    /* Yordamchi Matn */
+            --color-error: #dc2626;
+            --color-success: #10b981;
+
+            /* Neumorphic Shadow (Ko'proq Chuqurlik) */
+            --shadow-light: -4px -4px 8px #ffffff, 4px 4px 8px rgba(0, 0, 0, 0.05);
+            --shadow-deep: 0 10px 30px -5px rgba(0,0,0,0.1);
+
+            /* Shriftlar */
+            --font-uz: 'Outfit', sans-serif;
+            --font-ar: 'Amiri', serif;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --color-bg: #111827;
+            --color-surface: #1f2937;
+            --color-text: #f3f4f6;
+            --color-text-muted: #9ca3af;
+            --color-primary: #34d399;
+            --color-primary-dark: #047857;
+            --color-gold: #fcd34d;
+            --shadow-light: none; /* Darkda Neumorphic keraksiz */
+            --shadow-deep: 0 10px 30px -5px rgba(0,0,0,0.5);
+        }
+
+        /* -----------------------------------------------------------
+         * 2. GLOBAL STYLES
+         * -----------------------------------------------------------
+         */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: var(--font-uz);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--color-text-muted); border-radius: 10px; }
+
+        /* Container */
+        .app-shell {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* -----------------------------------------------------------
+         * 3. UI KOMPONENTLARI
+         * -----------------------------------------------------------
+         */
+        
+        /* Tugmalar */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+        
+        .btn:active { transform: scale(0.97); box-shadow: none; }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 8px 15px -3px rgba(4, 120, 87, 0.4);
+        }
+        .btn-primary:hover { background: var(--color-primary-dark); }
+        
+        .btn-outline {
+            background: var(--color-surface);
+            border: 1px solid var(--color-text-muted);
+            color: var(--color-text);
+            box-shadow: var(--shadow-light);
+        }
+        .btn-outline:hover { border-color: var(--color-primary-dark); color: var(--color-primary-dark); }
+        
+        /* Kartalar va Panellar */
+        .page-card {
+            background: var(--color-surface);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: var(--shadow-deep);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .hidden { display: none !important; }
+        .active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Navigatsiya Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 25px;
+        }
+        .brand { font-weight: 800; font-size: 1.4rem; color: var(--color-primary); display: flex; align-items: center; gap: 8px; }
+        .brand span { color: var(--color-gold); font-size: 1.8rem; }
+
+        /* Arabic Text Display */
+        .ayah-display {
+            font-family: var(--font-ar);
+            font-size: 2.2rem;
+            line-height: 2.5;
+            text-align: center;
+            color: var(--color-text);
+            margin: 25px auto;
+            direction: rtl;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(4, 120, 87, 0.05); /* Light Primary BG */
+            max-width: 90%;
+            font-weight: 700;
+        }
+        
+        /* Options List (Radio Button Style) */
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            background: var(--color-surface);
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px solid var(--color-text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-ar);
+            font-size: 1.4rem;
+            text-align: right;
+            direction: rtl;
+            font-weight: 500;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .option-item:hover { border-color: var(--color-primary); }
+        .option-item.correct { background: #dcfce7; border-color: var(--color-success); color: var(--color-primary-dark); }
+        .option-item.wrong { background: #fee2e2; border-color: var(--color-error); color: #7f1d1d; }
+        .option-item.uz-option { font-family: var(--font-uz); font-size: 1rem; text-align: left; direction: ltr; }
+
+        /* Hikmat Box */
+        .hikmat-container {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid var(--color-gold);
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s;
+            font-style: italic;
+        }
+
+        /* Juz Grid */
+        .juz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .juz-box, .sheikh-box {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-surface);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid var(--color-bg);
+            box-shadow: var(--shadow-light);
+            flex-direction: column;
+            padding: 10px;
+            text-align: center;
+        }
+        .juz-box:hover, .sheikh-box:hover { border-color: var(--color-primary); }
+        .juz-box.selected, .sheikh-box.selected { 
+            background: var(--color-primary); 
+            color: white; 
+            border-color: var(--color-primary-dark); 
+            box-shadow: 0 4px 10px rgba(4, 120, 87, 0.5); 
+        }
+
+        /* Audio Player Styling */
+        .audio-player-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 16px;
+            background: var(--color-bg);
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1), inset -2px -2px 5px var(--color-surface);
+        }
+        .audio-player-box button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            font-size: 2rem;
+            border: 8px solid var(--color-surface);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(4, 120, 87, 0.5);
+            transition: transform 0.2s;
+        }
+        .audio-player-box button:active { transform: scale(0.9); }
+        .audio-player-box .loading-indicator {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div class="app-shell">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="brand">
+                <span>۞</span> <span data-lang-key="brand_name">Zukkolik</span>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <select id="language-selector" onchange="App.setLanguage(this.value)" style="padding: 8px; border-radius: 8px; border: 1px solid var(--color-text-muted); background: var(--color-surface); color: var(--color-text);">
+                    <option value="uz">UZ</option>
+                    <option value="ar">AR</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+                <button class="btn-outline" style="width: 40px; height: 40px; padding: 0; border-radius: 50%;" onclick="App.toggleTheme()">
+                    🌙
+                </button>
+            </div>
+        </header>
+
+        <!-- 1. HOME PAGE -->
+        <section id="page-home" class="page-card active">
+            <div class="text-center">
+                <h1 style="font-size: 2rem; color: var(--color-primary); margin-bottom: 10px;" data-lang-key="welcome_title">Xush Kelibsiz</h1>
+                <p style="color: var(--color-text-muted); margin-bottom: 25px;" data-lang-key="welcome_subtitle">
+                    Jiddiy tolibi ilmlar uchun Qur'on hifzini mustahkamlash platformasi.
+                </p>
+                
+                <div style="background: var(--color-bg); padding: 15px; border-radius: 16px; margin-bottom: 25px;">
+                    <span style="font-size: 0.9rem; text-transform: uppercase; color: var(--color-text-muted);" data-lang-key="record_title">Sizning Rekordingiz</span>
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--color-gold);" id="display-highscore">0%</div>
+                </div>
+
+                <button class="btn btn-primary" onclick="App.navigate('selection_text')" data-lang-key="btn_start_text">
+                    📝 Matnli Testni Boshlash
+                </button>
+                <button class="btn btn-primary" onclick="App.navigate('selection_audio')" data-lang-key="btn_start_audio">
+                    🎧 Audio Testni Boshlash
+                </button>
+                <button class="btn btn-outline" onclick="App.navigate('advice')" data-lang-key="btn_advice">
+                    Maslahatlar
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. MATNLI TEST SOZLAMALARI -->
+        <section id="page-selection_text" class="page-card hidden">
+            <h2 class="text-center" style="color: var(--color-primary);" data-lang-key="settings_text_title">Matnli Test Sozlamalari</h2>
+            
+            <div class="mt-20">
+                <label style="font-weight: 600; font-size: 0.9rem;" data-lang-key="setting_difficulty">1. Qiyinchilik Darajasi</label>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn btn-outline" id="diff-easy" onclick="App.setDifficulty('easy')" data-lang-key="diff_easy">Oson</button>
+                    <button class="btn btn-outline" id="diff-medium" onclick="App.setDifficulty('medium')" data-lang-key="diff_medium">O'rta</button>
+                    <button class="btn btn-outline" id="diff-hard" onclick="App.setDifficulty('hard')" data-lang-key="diff_hard">Qiyin</button>
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <label style="font-weight: 600; font-size: 0.9rem;" data-lang-key="setting_source">2. Manba Tanlovi</label>
+                <button class="btn btn-gold mt-20" onclick="App.startTest('full', 'text')" data-lang-key="btn_full_quran">BUTUN QUR'ON (Aralash)</button>
+                
+                <p style="text-align: center; margin: 15px 0; font-size: 0.8rem; opacity: 0.7;" data-lang-key="or_juz_select">— YOKI JUZ TANLANG —</p>
+                
+                <div class="juz-grid" id="juz-container-text">
+                    <!-- JS fills this -->
+                </div>
+            </div>
+
+            <button class="btn btn-outline mt-20" onclick="App.navigate('home')" data-lang-key="btn_back">← Ortga Qaytish</button>
+        </section>
+
+        <!-- 3. AUDIO TEST SOZLAMALARI -->
+        <section id="page-selection_audio" class="page-card hidden">
+            <h2 class="text-center" style="color: var(--color-primary);" data-lang-key="settings_audio_title">Audio Test Sozlamalari</h2>
+
+            <div class="mt-20">
+                <label style="font-weight: 600; font-size: 0.9rem;" data-lang-key="setting_sheikh">1. Qori Tanlovi</label>
+                <div style="display: flex; gap: 10px; margin-top: 10px;" id="sheikh-container">
+                    <!-- JS fills this -->
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <label style="font-weight: 600; font-size: 0.9rem;" data-lang-key="setting_audio_type">2. Test Turini Tanlang</label>
+                <button class="btn btn-primary" onclick="App.startAudioTest('surah')" data-lang-key="btn_surah_identify">
+                    Surani Topish
+                </button>
+                <button class="btn btn-primary" onclick="App.startAudioTest('ayah')" data-lang-key="btn_ayah_continue">
+                    Oyat Davomini Topish
+                </button>
+            </div>
+
+            <button class="btn btn-outline mt-20" onclick="App.navigate('home')" data-lang-key="btn_back">← Ortga Qaytish</button>
+        </section>
+
+        <!-- 4. QUIZ PAGE (CORE) -->
+        <section id="page-quiz" class="page-card hidden">
+            <!-- Progress Bar -->
+            <div style="height: 6px; background: var(--color-bg); border-radius: 10px; overflow: hidden; margin-bottom: 15px;">
+                <div id="quiz-progress" style="height: 100%; width: 0%; background: var(--color-primary); transition: width 0.3s;"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);">
+                <span id="quiz-counter">1 / 10</span>
+                <span id="quiz-mode-label">JUZ 30 • O'RTA</span>
+            </div>
+
+            <h3 id="question-text" class="text-center mt-20" style="font-weight: 600;">Savol matni yuklanmoqda...</h3>
+            
+            <!-- Audio Player (Faqat audio testda ko'rinadi) -->
+            <div id="audio-box" class="audio-player-box hidden">
+                <button id="play-btn" onclick="App.playAudioAyah()">▶️</button>
+                <div id="audio-loading" class="loading-indicator hidden" data-lang-key="loading_audio">Audio yuklanmoqda...</div>
+            </div>
+            
+            <!-- Arabcha Matn (Faqat matn testda ko'rinadi) -->
+            <div id="ayah-box" class="ayah-display"></div>
+
+            <div id="options-box" class="options-list">
+                <!-- Options -->
+            </div>
+
+            <!-- Hikmat (Feedback) -->
+            <div id="hikmat-panel" class="hikmat-container">
+                <span style="color: var(--color-gold); font-weight: 800; font-size: 0.8rem; text-transform: uppercase;" data-lang-key="hikmat_title">🌟 Qur'oniy Hikmat</span>
+                <p id="hikmat-content" style="margin-top: 5px;"></p>
+            </div>
+
+            <div class="mt-20" style="display: flex; gap: 10px;">
+                <button class="btn btn-outline" style="flex: 1; border-color: var(--color-error); color: var(--color-error);" onclick="App.navigate('home')" data-lang-key="btn_exit">Chiqish</button>
+                <button id="btn-next" class="btn btn-primary hidden" style="flex: 2;" onclick="App.nextQuestion()" data-lang-key="btn_next">Keyingi →</button>
+            </div>
+        </section>
+
+        <!-- 5. RESULTS PAGE -->
+        <section id="page-result" class="page-card hidden text-center">
+            <h2 style="color: var(--color-primary);" data-lang-key="result_title">Natija</h2>
+            
+            <div style="width: 150px; height: 150px; border-radius: 50%; border: 8px solid var(--color-primary); display: flex; align-items: center; justify-content: center; margin: 30px auto; font-size: 3rem; font-weight: 800; color: var(--color-primary);">
+                <span id="res-score">0%</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+                <div style="background: #dcfce7; padding: 15px; border-radius: 12px; color: #14532d;">
+                    <span data-lang-key="res_correct">✅ To'g'ri:</span> <strong id="res-correct">0</strong>
+                </div>
+                <div style="background: #fee2e2; padding: 15px; border-radius: 12px; color: #7f1d1d;">
+                    <span data-lang-key="res_wrong">❌ Xato:</span> <strong id="res-wrong">0</strong>
+                </div>
+            </div>
+
+            <p id="res-msg" style="margin-bottom: 25px; font-weight: 600; line-height: 1.5;">...</p>
+
+            <button class="btn btn-primary" onclick="App.navigate('home')" data-lang-key="btn_home">Bosh Sahifa</button>
+        </section>
+
+        <!-- 6. ADVICE PAGE -->
+        <section id="page-advice" class="page-card hidden">
+            <h2 style="color: var(--color-primary); margin-bottom: 20px;" data-lang-key="advice_title">Foydali Tavsiyalar</h2>
+            <ul style="padding-left: 20px; line-height: 1.8; color: var(--color-text);" data-lang-key="advice_list">
+                <li><strong>Ixlos:</strong> Qur'onni faqat Alloh roziligi uchun yodlang.</li>
+                <li><strong>Mutashabihlar:</strong> O'xshash oyatlarni (mutashabih) alohida daftarga yozib, farqlarini belgilang.</li>
+                <li><strong>Tartil:</strong> Shoshilmang. Tez o'qish xatoga olib keladi.</li>
+                <li><strong>Takror:</strong> "Inson unutuvchidir". Kunlik takror — hifzning yuragi.</li>
+            </ul>
+            <button class="btn btn-outline mt-20" onclick="App.navigate('home')" data-lang-key="btn_understand">Tushunarli</button>
+        </section>
+
+    </div>
+
+    <footer>
+        © Muhammad Daler tomonidan ishlab chiqarilgan
+    </footer>
+
+    <!-- 
+     * -----------------------------------------------------------
+     * 7. LOGIKA VA MA'LUMOTLAR BAZASI (JAVASCRIPT)
+     * -----------------------------------------------------------
+    -->
+    <script>
+        // --- MULTILINGUAL DATA ---
+        const LANG = {
+            uz: {
+                title: "Qur'oniy Zukkolik", brand_name: "Zukkolik", welcome_title: "Xush Kelibsiz", welcome_subtitle: "Jiddiy tolibi ilmlar uchun Qur'on hifzini mustahkamlash platformasi.", record_title: "Sizning Rekordingiz",
+                settings_text_title: "Matnli Test Sozlamalari", settings_audio_title: "Audio Test Sozlamalari", setting_difficulty: "1. Qiyinchilik Darajasi", setting_source: "2. Manba Tanlovi", setting_sheikh: "1. Qori Tanlovi", setting_audio_type: "2. Test Turini Tanlang",
+                diff_easy: "Oson", diff_medium: "O'rta", diff_hard: "Qiyin", btn_full_quran: "BUTUN QUR'ON (Aralash)", or_juz_select: "— YOKI JUZ TANLANG —",
+                btn_start_text: "📝 Matnli Testni Boshlash", btn_start_audio: "🎧 Audio Testni Boshlash", btn_advice: "Maslahatlar", btn_back: "← Ortga Qaytish", btn_exit: "Chiqish", btn_next: "Keyingi →", btn_home: "Bosh Sahifa", btn_understand: "Tushunarli",
+                hikmat_title: "🌟 Qur'oniy Hikmat", loading_audio: "Audio yuklanmoqda...",
+                result_title: "Natija", res_correct: "✅ To'g'ri:", res_wrong: "❌ Xato:",
+                btn_surah_identify: "Surani Topish", btn_ayah_continue: "Oyat Davomini Topish",
+                advice_title: "Foydali Tavsiyalar", advice_list: ["Ixlos: Qur'onni faqat Alloh roziligi uchun yodlang.", "Mutashabihlar: O'xshash oyatlarni (mutashabih) alohida daftarga yozib, farqlarini belgilang.", "Tartil: Shoshilmang. Tez o'qish xatoga olib keladi.", "Takror: \"Inson unutuvchidir\". Kunlik takror — hifzning yuragi."],
+                messages: { perfect: "MashaAlloh! Mukammal natija. Hifzingiz mustahkam.", great: "Barakalla! Juda yaxshi natija. Kichik xatolarni tuzating.", good: "Yomon emas, lekin takrorlashga muhtojsiz.", fail: "G'ayrat qiling! Ko'proq o'qish va takrorlash kerak." }
+            },
+            ru: {
+                title: "Кораническая Эрудиция", brand_name: "Эрудиция", welcome_title: "Добро пожаловать", welcome_subtitle: "Платформа для закрепления хифза Корана для серьезных учеников.", record_title: "Ваш Рекорд",
+                settings_text_title: "Настройки Текстового Теста", settings_audio_title: "Настройки Аудио Теста", setting_difficulty: "1. Уровень Сложности", setting_source: "2. Выбор Источника", setting_sheikh: "1. Выбор Чтеца", setting_audio_type: "2. Выберите Тип Теста",
+                diff_easy: "Легкий", diff_medium: "Средний", diff_hard: "Сложный", btn_full_quran: "ВЕСЬ КОРАН (Смешанный)", or_juz_select: "— ИЛИ ВЫБЕРИТЕ ДЖУЗ —",
+                btn_start_text: "📝 Начать Текстовый Тест", btn_start_audio: "🎧 Начать Аудио Тест", btn_advice: "Советы", btn_back: "← Назад", btn_exit: "Выход", btn_next: "Далее →", btn_home: "Главная", btn_understand: "Понятно",
+                hikmat_title: "🌟 Кораническая Мудрость", loading_audio: "Аудио загружается...",
+                result_title: "Результат", res_correct: "✅ Правильно:", res_wrong: "❌ Ошибок:",
+                btn_surah_identify: "Определить Суру", btn_ayah_continue: "Продолжить Аят",
+                advice_title: "Полезные Советы", advice_list: ["Ихлас: Учите Коран только ради довольства Аллаха.", "Муташабихат: Записывайте похожие аяты и отмечайте различия.", "Тартиль: Не спешите. Быстрое чтение приводит к ошибкам.", "Повторение: «Человек забывчив». Ежедневное повторение – сердце хифза."],
+                messages: { perfect: "МашаАллах! Отличный результат. Ваш хифз крепок.", great: "Баракалла! Очень хороший результат. Исправьте мелкие ошибки.", good: "Неплохо, но требуется больше повторения.", fail: "Стремитесь! Нужно больше читать и повторять." }
+            },
+            en: {
+                title: "Quranic Aptitude", brand_name: "Aptitude", welcome_title: "Welcome", welcome_subtitle: "A high-level Quran memorization platform for serious learners.", record_title: "Your High Score",
+                settings_text_title: "Text Test Settings", settings_audio_title: "Audio Test Settings", setting_difficulty: "1. Difficulty Level", setting_source: "2. Source Selection", setting_sheikh: "1. Qari Selection", setting_audio_type: "2. Select Test Type",
+                diff_easy: "Easy", diff_medium: "Medium", diff_hard: "Hard", btn_full_quran: "FULL QURAN (Mixed)", or_juz_select: "— OR SELECT JUZ —",
+                btn_start_text: "📝 Start Text Test", btn_start_audio: "🎧 Start Audio Test", btn_advice: "Advice", btn_back: "← Go Back", btn_exit: "Exit", btn_next: "Next →", btn_home: "Home Page", btn_understand: "Understood",
+                hikmat_title: "🌟 Quranic Wisdom", loading_audio: "Loading Audio...",
+                result_title: "Result", res_correct: "✅ Correct:", res_wrong: "❌ Wrong:",
+                btn_surah_identify: "Identify Surah", btn_ayah_continue: "Continue Ayah",
+                advice_title: "Helpful Advice", advice_list: ["Ikhlas: Memorize the Quran solely for the pleasure of Allah.", "Mutashabihat: Write down similar verses and highlight the differences.", "Tartil: Do not rush. Fast reading leads to mistakes.", "Repetition: \"Man is forgetful\". Daily review is the heart of Hifz."],
+                messages: { perfect: "MashaAllah! Perfect result. Your Hifz is solid.", great: "BarakAllah! Very good result. Fix minor errors.", good: "Not bad, but more revision is needed.", fail: "Strive! More reading and repetition is necessary." }
+            },
+            ar: {
+                title: "الذكاء القرآني", brand_name: "الذكاء", welcome_title: "أهلاً وسهلاً", welcome_subtitle: "منصة لتحسين حفظ القرآن للمتعلمين الجادين.", record_title: "سجلك الأعلى",
+                settings_text_title: "إعدادات الاختبار النصي", settings_audio_title: "إعدادات الاختبار الصوتي", setting_difficulty: "1. مستوى الصعوبة", setting_source: "2. اختيار المصدر", setting_sheikh: "1. اختيار القارئ", setting_audio_type: "2. اختر نوع الاختبار",
+                diff_easy: "سهل", diff_medium: "متوسط", diff_hard: "صعب", btn_full_quran: "القرآن كاملاً (مختلط)", or_juz_select: "— أو اختر جزءاً —",
+                btn_start_text: "📝 بدء الاختبار النصي", btn_start_audio: "🎧 بدء الاختبار الصوتي", btn_advice: "نصائح", btn_back: "← رجوع", btn_exit: "خروج", btn_next: "التالي →", btn_home: "الصفحة الرئيسية", btn_understand: "مفهوم",
+                hikmat_title: "🌟 حكمة قرآنية", loading_audio: "يتم تحميل الصوت...",
+                result_title: "النتيجة", res_correct: "✅ صحيح:", res_wrong: "❌ خطأ:",
+                btn_surah_identify: "تحديد السورة", btn_ayah_continue: "إكمال الآية",
+                advice_title: "نصائح مفيدة", advice_list: ["الإخلاص: احفظ القرآن ابتغاء مرضاة الله فقط.", "المتشابهات: اكتب الآيات المتشابهة وسلط الضوء على الفروق.", "الترتيل: لا تتعجل. القراءة السريعة تؤدي إلى الأخطاء.", "التكرار: \"الإنسان نساي\". المراجعة اليومية هي قلب الحفظ."],
+                messages: { perfect: "ما شاء الله! نتيجة مثالية. حفظك متين.", great: "بارك الله فيك! نتيجة جيدة جداً. صحح الأخطاء البسيطة.", good: "لا بأس، ولكن تحتاج إلى المزيد من المراجعة.", fail: "اجتهد! القراءة والمراجعة أكثر ضرورة." }
+            }
+        };
+
+        // --- QORI (SHEIKH) MAPPING FOR TTS ---
+        const SHEIKHS = [
+            { name: "Al-Afasy", voice: "Kore" },      // Kore (Clear, Firm)
+            { name: "Al-Husary", voice: "Charon" },   // Charon (Informative, Deep)
+            { name: "Al-Minshawi", voice: "Orus" }    // Orus (Firm, Formal)
+        ];
+        
+        // --- QUR'AN DATA & TEST QUESTIONS (TEXT & AUDIO) ---
+        const QUESTION_DB = [
+            // Text Questions (Ayah Continuation)
+            { id: 101, juz: 30, surah: "An-Naba", level: 'easy', type: 'text', q: "An-Naba surasi 2-oyatni davom ettiring:", a: "عَمَّ يَتَسَآءَلُونَ", opts: ["عَنِ ٱلنَّبَإِ ٱلۡعَظِيمِ", "كَلَّا سَيَعۡلَمُونَ", "أَلَمۡ نَجۡعَلِ ٱلۡأَرۡضَ مِهَٰدٗا"], c: 0 },
+            { id: 102, juz: 30, surah: "An-Naziat", level: 'hard', type: 'text', q: "Naziyat surasining ushbu oyatidan OLDIN nima kelgan?", a: "فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلۡكُبۡرَىٰ", opts: ["مَتَٰعٗا لَّكُمۡ وَلِأَنۡعَٰمِكُمۡ", "يَوۡمَ يَتَذَكَّرُ ٱلۡإِنسَٰنُ مَا سَعَىٰ", "وَأَمَّا مَن خَافَ مَقَامَ رَبِّهِۦ"], c: 0 },
+            { id: 103, juz: 1, surah: "Al-Baqarah", level: 'medium', type: 'text', q: "Baqara surasi 152-oyat: 'Meni eslanglar...'", a: "فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي", opts: ["وَلَا تَكۡفُرُونِ", "وَلَا تُسۡرِفُوا", "وَلَا تَعْتَدُوا"], c: 0 },
+            
+            // Audio Surah Identification Questions
+            { id: 201, juz: 30, surah: "Al-Ikhlas", level: 'easy', type: 'audio_surah', a: "قُلۡ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ", opts: ["Al-Ikhlas", "Al-Falaq", "An-Nas", "Al-Kafirun"], c: 0, ar_opts: ["الإخلاص", "الفلق", "الناس", "الكافرون"] },
+            { id: 202, juz: 30, surah: "Al-Asr", level: 'medium', type: 'audio_surah', a: "وَٱلۡعَصۡرِ إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ", opts: ["Al-Asr", "Al-Qariah", "At-Takathur", "Al-Humazah"], c: 0, ar_opts: ["العصر", "القارعة", "التكاثر", "الهمزة"] },
+            
+            // Audio Ayah Continuation Questions
+            { id: 301, juz: 30, surah: "Ad-Duha", level: 'medium', type: 'audio_ayah', a: "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ فَتَرۡضَىٰٓ", opts: ["أَلَمۡ يَجِدۡكَ يَتِيمٗا فَـَٔاوَىٰ", "وَمَا قَلَىٰ", "وَلَا سَوۡفَ يَرْضَى"], c: 0, start_ayah: "وَلَسَوۡفَ يُعۡطِيكَ رَبُّكَ" },
+            { id: 302, juz: 2, surah: "Al-Baqarah", level: 'hard', type: 'audio_ayah', a: "إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ", opts: ["يُضَٰعِفُهُۥ لَهُۥٓ أَضۡعَافٗا كَثِيرَةٗۚ", "وَيَبْسُطُ وَإِلَيْهِ تُرْجَعُونَ", "وَمَا كَانَ اللَّهُ بِمُؤْمِنِيهِمْ"], c: 0, start_ayah: "مَّن ذَا ٱلَّذِي يُقۡرِضُ ٱللَّهَ قَرۡضًا حَسَنٗا فَيُضَٰعِفَهُۥ لَهُۥٓ أَضۡعَافٗا كَثِيرَةٗۚ" }
+        ];
+
+        const HIKMATLAR = [
+            "Qur'on o'qilgan xonadon — nurga to'lgan xonadondir.", "Sabr qiling, albatta Alloh sabrlilar bilan.", "Qur'on sizning yo foydangizga, yoki zararingizga hujjatdir.", "Hifzni saqlash – uni yodlashdan qiyinroqdir.", "Gunohlar hifzni unuttiradi. Istig'forni ko'paytiring."
+        ];
+
+        // --- GLOBAL APP CONTROLLER ---
+        window.App = {
+            state: {
+                language: 'uz',
+                difficulty: 'medium',
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                total: 10,
+                isAnswered: false,
+                testType: 'text', // 'text' or 'audio'
+                selectedSheikh: SHEIKHS[0],
+                audioUrl: null,
+                highScore: parseInt(localStorage.getItem('quran_highscore') || 0)
+            },
+
+            // --- INIT & SETUP ---
+            init: function() {
+                const storedLang = localStorage.getItem('app_lang') || 'uz';
+                this.setLanguage(storedLang, false);
+                
+                if(localStorage.getItem('theme') === 'dark') {
+                    document.body.setAttribute('data-theme', 'dark');
+                }
+                
+                document.getElementById('display-highscore').innerText = this.state.highScore + "%";
+                this.renderJuzGrids();
+                this.renderSheikhSelectors();
+            },
+
+            // --- TTS/AUDIO HELPERS (PCM to WAV conversion) ---
+            base64ToArrayBuffer: function(base64) {
+                const binary_string = window.atob(base64);
+                const len = binary_string.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binary_string.charCodeAt(i);
+                }
+                return bytes.buffer;
+            },
+
+            pcmToWav: function(pcm16, sampleRate) {
+                const numChannels = 1;
+                const bytesPerSample = 2; // Int16
+                const byteRate = numChannels * sampleRate * bytesPerSample;
+                const blockAlign = numChannels * bytesPerSample;
+                const dataSize = pcm16.length * bytesPerSample;
+                const buffer = new ArrayBuffer(44 + dataSize);
+                const view = new DataView(buffer);
+                let offset = 0;
+
+                /* RIFF header */
+                view.setUint32(offset, 0x52494646, false); offset += 4; // "RIFF"
+                view.setUint32(offset, 36 + dataSize, true); offset += 4; // file size
+                view.setUint32(offset, 0x57415645, false); offset += 4; // "WAVE"
+
+                /* fmt chunk */
+                view.setUint32(offset, 0x666d7420, false); offset += 4; // "fmt "
+                view.setUint32(offset, 16, true); offset += 4; // chunk size
+                view.setUint16(offset, 1, true); offset += 2; // linear PCM
+                view.setUint16(offset, numChannels, true); offset += 2;
+                view.setUint32(offset, sampleRate, true); offset += 4;
+                view.setUint32(offset, byteRate, true); offset += 4;
+                view.setUint16(offset, blockAlign, true); offset += 2;
+                view.setUint16(offset, 16, true); offset += 2; // 16 bits per sample
+
+                /* data chunk */
+                view.setUint32(offset, 0x64617461, false); offset += 4; // "data"
+                view.setUint32(offset, dataSize, true); offset += 4;
+                
+                // Write PCM data
+                for (let i = 0; i < pcm16.length; i++) {
+                    view.setInt16(offset, pcm16[i], true);
+                    offset += 2;
+                }
+
+                return new Blob([buffer], { type: 'audio/wav' });
+            },
+
+            // --- API CALL ---
+            generateTTS: async function(text, voiceName) {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{
+                        parts: [{ text: text }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: voiceName }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                let attempt = 0;
+                const maxAttempts = 3;
+
+                while (attempt < maxAttempts) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const part = result?.candidates?.[0]?.content?.parts?.[0];
+                        const audioData = part?.inlineData?.data;
+                        const mimeType = part?.inlineData?.mimeType;
+
+                        if (audioData && mimeType && mimeType.startsWith("audio/L16")) {
+                            // Extract sample rate from mimeType (e.g., audio/L16;rate=24000)
+                            const rateMatch = mimeType.match(/rate=(\d+)/);
+                            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                            
+                            const pcmData = this.base64ToArrayBuffer(audioData);
+                            const pcm16 = new Int16Array(pcmData);
+                            const wavBlob = this.pcmToWav(pcm16, sampleRate);
+                            return URL.createObjectURL(wavBlob);
+
+                        } else {
+                            throw new Error("TTS response missing audio data.");
+                        }
+
+                    } catch (error) {
+                        console.error(`TTS Attempt ${attempt + 1} failed:`, error);
+                        attempt++;
+                        if (attempt < maxAttempts) {
+                            // Exponential backoff
+                            await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+                        } else {
+                            throw new Error("TTS API xatosi. Audio yuklanmadi.");
+                        }
+                    }
+                }
+            },
+
+            // --- UTILITY ---
+            getLang: function(key) {
+                return LANG[this.state.language][key] || key;
+            },
+
+            // --- MULTILINGUAL LOGIC ---
+            setLanguage: function(langCode, save=true) {
+                if (!LANG[langCode]) return;
+                this.state.language = langCode;
+                if (save) localStorage.setItem('app_lang', langCode);
+                
+                // Select element update
+                document.getElementById('language-selector').value = langCode;
+
+                // Update UI elements
+                document.querySelectorAll('[data-lang-key]').forEach(el => {
+                    const key = el.getAttribute('data-lang-key');
+                    const text = this.getLang(key);
+
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else if (el.tagName === 'TITLE') {
+                        document.title = text;
+                    } else if (key === 'advice_list') {
+                        // Special handling for UL/LI
+                        el.innerHTML = LANG[langCode].advice_list.map(item => `<li>${item}</li>`).join('');
+                    } else if (key === 'brand_name') {
+                         el.innerText = text.toUpperCase(); // Ensure brand is capitalized
+                    } else {
+                        el.innerText = text;
+                    }
+                });
+            },
+
+            // --- THEME ---
+            toggleTheme: function() {
+                const body = document.body;
+                const isDark = body.getAttribute('data-theme') === 'dark';
+                const newTheme = isDark ? 'light' : 'dark';
+                body.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            },
+
+            // --- NAVIGATSIYA ---
+            navigate: function(screenId) {
+                document.querySelectorAll('.page-card').forEach(el => el.classList.add('hidden'));
+                
+                const target = document.getElementById('page-' + screenId.replace('_', '-'));
+                target.classList.remove('hidden');
+                
+                window.scrollTo(0, 0);
+                
+                // Audio panellarini reset qilish
+                document.getElementById('ayah-box').classList.remove('hidden');
+                document.getElementById('audio-box').classList.add('hidden');
+
+                // Qiyinchilikni tanlash UI'sini boshlash
+                if (screenId.includes('selection') && !document.getElementById('diff-' + this.state.difficulty).classList.contains('btn-primary')) {
+                    this.setDifficulty(this.state.difficulty);
+                }
+            },
+
+            // --- SOZLAMALAR ---
+            setDifficulty: function(level) {
+                this.state.difficulty = level;
+                ['easy', 'medium', 'hard'].forEach(l => {
+                    const btn = document.getElementById('diff-' + l);
+                    btn.classList.toggle('btn-primary', l === level);
+                    btn.classList.toggle('btn-outline', l !== level);
+                });
+            },
+            
+            setSheikh: function(sheikhName) {
+                const sheikh = SHEIKHS.find(s => s.name === sheikhName);
+                if (!sheikh) return;
+                this.state.selectedSheikh = sheikh;
+
+                document.querySelectorAll('.sheikh-box').forEach(el => {
+                    el.classList.toggle('selected', el.dataset.sheikhName === sheikhName);
+                });
+            },
+
+            // --- UI GENERATORS ---
+            renderJuzGrids: function() {
+                ['text'].forEach(type => {
+                    const container = document.getElementById(`juz-container-${type}`);
+                    container.innerHTML = '';
+                    for (let i = 1; i <= 30; i++) {
+                        const btn = document.createElement('div');
+                        btn.className = 'juz-box';
+                        btn.innerText = i;
+                        btn.onclick = () => this.startTest(i, type);
+                        container.appendChild(btn);
+                    }
+                });
+            },
+
+            renderSheikhSelectors: function() {
+                const container = document.getElementById('sheikh-container');
+                container.innerHTML = '';
+                SHEIKHS.forEach(s => {
+                    const btn = document.createElement('div');
+                    btn.className = 'sheikh-box';
+                    btn.dataset.sheikhName = s.name;
+                    btn.innerHTML = `<span style="font-size: 1.5rem;">👤</span>${s.name}`;
+                    btn.onclick = () => this.setSheikh(s.name);
+                    container.appendChild(btn);
+                });
+                this.setSheikh(SHEIKHS[0].name); // Default tanlov
+            },
+
+            // --- TEST SETUP ---
+            startTest: function(filter, type) {
+                this.state.testType = type;
+                
+                let pool = QUESTION_DB.filter(q => q.type === type);
+                
+                if (filter !== 'full') {
+                    pool = pool.filter(q => q.juz === filter);
+                }
+                
+                // Difficulty filter
+                pool = pool.filter(q => q.level === this.state.difficulty);
+
+                // Agar savol kam bo'lsa (eng muhim qoida!)
+                if (pool.length < this.state.total) {
+                    // Agar yetarli savol bo'lmasa, aralash savollar bilan to'ldirish
+                    const backupPool = QUESTION_DB.filter(q => q.type === type && !pool.includes(q));
+                    pool = pool.concat(backupPool);
+                }
+
+                this.state.questions = pool.sort(() => 0.5 - Math.random()).slice(0, this.state.total);
+                this.state.currentIndex = 0;
+                this.state.score = 0;
+                this.state.audioUrl = null; // Reset audio
+
+                document.getElementById('quiz-mode-label').innerText = 
+                    `${this.getLang(type === 'text' ? 'settings_text_title' : 'settings_audio_title')} • ${filter === 'full' ? this.getLang('btn_full_quran') : `JUZ ${filter}`} • ${this.getLang('diff_' + this.state.difficulty)}`;
+
+                this.navigate('quiz');
+                this.renderQuestion();
+            },
+
+            startAudioTest: function(audioTestType) {
+                if (!this.state.selectedSheikh) {
+                    alert(this.getLang('settings_audio_title')); // Oddiy alert emas, lekin xato haqida xabar berish kerak
+                    return;
+                }
+                const filter = (audioTestType === 'surah') ? 'audio_surah' : 'audio_ayah';
+                this.startTest('full', filter); // Audio testlar faqat 'full' qilib berildi, juzga ajratish data kerak
+            },
+            
+            // --- AUDIO PLAYBACK ---
+            playAudioAyah: async function() {
+                const q = this.state.questions[this.state.currentIndex];
+                const playBtn = document.getElementById('play-btn');
+                const loading = document.getElementById('audio-loading');
+
+                if (playBtn.dataset.playing === 'true') {
+                    // Agar o'ynayotgan bo'lsa, to'xtatish
+                    if (this.audioElement) {
+                        this.audioElement.pause();
+                        this.audioElement.currentTime = 0;
+                    }
+                    playBtn.innerText = '▶️';
+                    playBtn.dataset.playing = 'false';
+                    return;
+                }
+
+                if (!this.state.audioUrl) {
+                    try {
+                        playBtn.classList.add('hidden');
+                        loading.classList.remove('hidden');
+
+                        // TTS chaqirish
+                        const audioText = q.type === 'audio_ayah' ? q.start_ayah : q.a;
+                        this.state.audioUrl = await this.generateTTS(audioText, this.state.selectedSheikh.voice);
+                        
+                        this.audioElement = new Audio(this.state.audioUrl);
+                        this.audioElement.onended = () => {
+                            playBtn.innerText = '▶️';
+                            playBtn.dataset.playing = 'false';
+                        };
+
+                    } catch (error) {
+                        console.error("Audio xatolik:", error);
+                        loading.innerText = this.getLang('messages').fail_audio || "Audio yuklashda xato.";
+                        return;
+                    } finally {
+                        loading.classList.add('hidden');
+                        playBtn.classList.remove('hidden');
+                    }
+                }
+
+                // Audio yuklangandan so'ng o'ynatish
+                if (this.audioElement) {
+                    this.audioElement.play();
+                    playBtn.innerText = '⏸️';
+                    playBtn.dataset.playing = 'true';
+                }
+            },
+
+            // --- QUIZ RENDER ---
+            renderQuestion: function() {
+                const q = this.state.questions[this.state.currentIndex];
+                const total = this.state.questions.length;
+                this.state.isAnswered = false;
+
+                // UI Reset
+                document.getElementById('quiz-counter').innerText = `${this.state.currentIndex + 1} / ${total}`;
+                document.getElementById('quiz-progress').style.width = ((this.state.currentIndex) / total * 100) + "%";
+                document.getElementById('hikmat-panel').style.display = 'none';
+                document.getElementById('btn-next').classList.add('hidden');
+                
+                // Audio/Text UI ni sozlash
+                const ayahBox = document.getElementById('ayah-box');
+                const audioBox = document.getElementById('audio-box');
+
+                if (this.state.testType.includes('audio')) {
+                    ayahBox.classList.add('hidden');
+                    audioBox.classList.remove('hidden');
+                    document.getElementById('play-btn').innerText = '▶️';
+                    document.getElementById('play-btn').dataset.playing = 'false';
+                    this.state.audioUrl = null; // Audio har savolda qayta sintezlanadi
+                    this.audioElement = null;
+                    
+                    document.getElementById('question-text').innerText = 
+                        (q.type === 'audio_surah') ? this.getLang('btn_surah_identify') : this.getLang('btn_ayah_continue');
+                    
+                    // Audio testda avtomatik o'ynatish uchun TTS API chaqirishni boshlash
+                    this.playAudioAyah();
+
+                } else {
+                    ayahBox.classList.remove('hidden');
+                    audioBox.classList.add('hidden');
+                    document.getElementById('question-text').innerText = q.q;
+                    document.getElementById('ayah-box').innerText = q.a;
+                }
+
+                // Options Render
+                const optsBox = document.getElementById('options-box');
+                optsBox.innerHTML = '';
+                
+                let answers = q.opts.map((txt, i) => ({ 
+                    text: txt, 
+                    isCorrect: i === q.c,
+                    ar_text: (q.ar_opts && q.ar_opts.length > i) ? q.ar_opts[i] : null 
+                }));
+                answers.sort(() => 0.5 - Math.random());
+
+                answers.forEach(ans => {
+                    let btn = document.createElement('div');
+                    btn.className = 'option-item';
+                    
+                    if (q.type === 'audio_surah') {
+                        // Surani topish testi (Uzbek/Arab tili tanlovlari)
+                        btn.classList.add('uz-option');
+                        if (this.state.language === 'ar' && ans.ar_text) {
+                            btn.innerText = ans.ar_text;
+                        } else {
+                            btn.innerText = ans.text;
+                        }
+                    } else {
+                         // Oyat davomi/Matnli test (Faqat Arabcha)
+                        btn.innerText = ans.text;
+                        // Arabcha shriftni sozlash (CSSda bor)
+                    }
+
+                    btn.onclick = function() { window.App.checkAnswer(this, ans.isCorrect, answers); };
+                    optsBox.appendChild(btn);
+                });
+            },
+
+            checkAnswer: function(el, isCorrect, allAnswers) {
+                if (this.state.isAnswered) return;
+                this.state.isAnswered = true;
+
+                // Stop audio if playing
+                if (this.audioElement) {
+                    this.audioElement.pause();
+                    document.getElementById('play-btn').innerText = '▶️';
+                    document.getElementById('play-btn').dataset.playing = 'false';
+                }
+
+                // Variantlarni bloklash
+                const domOptions = document.querySelectorAll('.option-item');
+                domOptions.forEach(opt => opt.style.pointerEvents = 'none');
+
+                if (isCorrect) {
+                    el.classList.add('correct');
+                    this.state.score++;
+                } else {
+                    el.classList.add('wrong');
+                    // To'g'risini ko'rsatish
+                    domOptions.forEach(opt => {
+                        const correctText = allAnswers.find(a => a.isCorrect).text;
+                        if (opt.innerText === correctText || (allAnswers.find(a => a.isCorrect).ar_text === opt.innerText && this.state.language === 'ar')) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+
+                // Hikmat Ko'rsatish
+                const randomHikmat = HIKMATLAR[Math.floor(Math.random() * HIKMATLAR.length)];
+                document.getElementById('hikmat-content').innerText = randomHikmat;
+                document.getElementById('hikmat-panel').style.display = 'block';
+
+                // Keyingi tugmasi
+                const btnNext = document.getElementById('btn-next');
+                btnNext.classList.remove('hidden');
+                btnNext.innerText = (this.state.currentIndex === this.state.total - 1) ? this.getLang('result_title') : this.getLang('btn_next');
+                
+                document.getElementById('quiz-progress').style.width = `${((this.state.currentIndex + 1) / this.state.total) * 100}%`;
+            },
+
+            nextQuestion: function() {
+                if (this.state.currentIndex < this.state.questions.length - 1) {
+                    this.state.currentIndex++;
+                    this.renderQuestion();
+                } else {
+                    this.finishQuiz();
+                }
+            },
+
+            finishQuiz: function() {
+                const score = this.state.score;
+                const total = this.state.questions.length;
+                const percent = Math.round((score / total) * 100);
+
+                // Save High Score
+                if (percent > this.state.highScore) {
+                    this.state.highScore = percent;
+                    localStorage.setItem('quran_highscore', percent);
+                    document.getElementById('display-highscore').innerText = percent + "%";
+                }
+
+                // Result Screen Content
+                document.getElementById('res-score').innerText = percent + "%";
+                document.getElementById('res-correct').innerText = score;
+                document.getElementById('res-wrong').innerText = total - score;
+
+                // Message Logic
+                const msgKey = (percent === 100) ? 'perfect' : (percent >= 80) ? 'great' : (percent >= 50) ? 'good' : 'fail';
+                document.getElementById('res-msg').innerText = this.getLang('messages')[msgKey];
+                
+                this.navigate('result');
+            }
+        };
+
+        // Ilova yuklanganda ishga tushirish
+        window.onload = function() {
+            try {
+                App.init();
+            } catch(e) {
+                console.error("Ilovani yuklashda kritik xato:", e);
+                // Foydalanuvchiga xabar berish
+                document.body.innerHTML = `<div style="text-align:center; padding: 50px; color: red;">Kritik xato sodir bo'ldi. Dasturni qayta ishga tushiring. (Log: ${e.message})</div>`;
+            }
+        };
+
+    </script>
+</body>
+</html>
+
